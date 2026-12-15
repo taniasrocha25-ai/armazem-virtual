@@ -42,6 +42,35 @@
         <a-text value="Quantidade prevista: 10 caixas" align="center"
                 position="0 -0.13 0.01" width="2.4" color="#172B3A"></a-text>
       </a-plane>
-  </a-scene>
+  <a-entity cursor="rayOrigin: mouse"
+                raycaster="objects: .resposta"></a-entity>
+
+      <a-plane id="validar" class="resposta" position="-0.91 0.99 -3"
+               width="1.72" height="0.28" color="#245675">
+        <a-text value="Validar entrega completa" align="center"
+                position="0 0 0.01" width="2.3" color="#FFFFFF"></a-text>
+      </a-plane>
+
+      <a-plane id="registar" class="resposta" position="0.91 0.99 -3"
+               width="1.72" height="0.28" color="#245675">
+        <a-text value="Registar a falta e informar" align="center"
+                position="0 0 0.01" width="2.3" color="#FFFFFF"></a-text>
+      </a-plane>
+
+      <a-text id="feedback" value="" align="center"
+              position="0 2.15 -3" width="4" color="#172B3A"></a-text>
+    </a-scene>
+
+    <script>
+      const feedback = document.querySelector("#feedback");
+
+      document.querySelector("#validar").addEventListener("click", () => {
+        feedback.setAttribute("value", "Volta a contar. A guia indica 10 caixas.");
+      });
+
+      document.querySelector("#registar").addEventListener("click", () => {
+        feedback.setAttribute("value", "Correto! Faltam 2 caixas.");
+      });
+    </script>
 </body>
 </html>
