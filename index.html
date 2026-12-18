@@ -139,13 +139,15 @@
       document.querySelector("#registar").addEventListener("click", () => {
         feedback.setAttribute("value", "Correto! Faltam 2 caixas.");
       });
+     </script>
+
     <script>
       {
-        const cenaArmazem = document.querySelector("a-scene");
+        const cena = document.querySelector("a-scene");
 
-        for (const posicaoX of [-3.35, 3.35]) {
+        for (const x of [-3.35, 3.35]) {
           const estante = document.createElement("a-entity");
-          estante.setAttribute("position", `${posicaoX} 0 -5.05`);
+          estante.setAttribute("position", `${x} 0 -5.05`);
 
           estante.innerHTML = `
             <a-box position="-0.82 1.35 0" width="0.10" height="2.7"
@@ -165,100 +167,9 @@
             `);
           }
 
-          cenaArmazem.appendChild(estante);
+          cena.appendChild(estante);
         }
       }
     </script>
-  {
-    const armazem = document.querySelector("a-scene");
-    const niveis = [0.2, 1.05, 1.9];
-
-    function caixa3D(pai, posicao, largura, altura, profundidade, cor) {
-      const caixa = document.createElement("a-box");
-      caixa.setAttribute("position", posicao);
-      caixa.setAttribute("width", largura);
-      caixa.setAttribute("height", altura);
-      caixa.setAttribute("depth", profundidade);
-      caixa.setAttribute("color", cor);
-      pai.appendChild(caixa);
-    }
-
-    for (const lado of [-1, 1]) {
-      const estante = document.createElement("a-entity");
-      estante.setAttribute("position", `${lado * 2.45} 0 -4.6`);
-      armazem.appendChild(estante);
-
-      for (const x of [-0.8, 0.8]) {
-        for (const z of [-0.38, 0.38]) {
-          caixa3D(estante, `${x} 1.4 ${z}`, 0.09, 2.8, 0.09, "#245675");
-        }
-      }
-
-      niveis.forEach((nivel, indice) => {
-        caixa3D(estante, `0 ${nivel} 0`, 1.7, 0.1, 0.85, "#D77528");
-        caixa3D(estante, `-0.45 ${nivel + 0.20} 0`, 0.55, 0.30, 0.54, "#547B91");
-        caixa3D(estante, `0.25 ${nivel + 0.28} 0`, 0.46, 0.46, 0.54, "#547B91");
-
-        const etiqueta = document.createElement("a-text");
-        etiqueta.setAttribute("value", `${lado < 0 ? "A" : "B"}-0${indice + 1}`);
-        etiqueta.setAttribute("position", `0 ${nivel} 0.44`);
-        etiqueta.setAttribute("align", "center");
-        etiqueta.setAttribute("width", "0.95");
-        etiqueta.setAttribute("color", "#172B3A");
-        estante.appendChild(etiqueta);
-      });
-    }
-  }
-</script>
-      {
-        const armazem = document.querySelector("a-scene");
-
-        function caixa3D(pai, posicao, largura, altura, profundidade, cor) {
-          const caixa = document.createElement("a-box");
-          caixa.setAttribute("position", posicao);
-          caixa.setAttribute("width", largura);
-          caixa.setAttribute("height", altura);
-          caixa.setAttribute("depth", profundidade);
-          caixa.setAttribute("color", cor);
-          pai.appendChild(caixa);
-        }
-
-        // Duas estantes industriais, uma de cada lado da zona de receção.
-        for (const lado of [-1, 1]) {
-          const estante = document.createElement("a-entity");
-          estante.setAttribute("position", `${lado * 2.45} 0 -4.6`);
-          armazem.appendChild(estante);
-
-          for (const x of [-0.8, 0.8]) {
-            for (const z of [-0.38, 0.38]) {
-              caixa3D(estante, `${x} 1.4 ${z}`, 0.09, 2.8, 0.09, "#245675");
-            }
-          }
-
-          for (const nivel of [0.2, 1.05, 1.9]) {
-            caixa3D(estante, `0 ${nivel} 0`, 1.7, 0.1, 0.85, "#D77528");
-
-             // Volumes de alturas diferentes, apoiados na prateleira.
-            caixa3D(estante, `-0.45 ${nivel + 0.20} 0`,
-                    0.55, 0.30, 0.54, "#547B91");
-            caixa3D(estante, `0.25 ${nivel + 0.28} 0`,
-                    0.46, 0.46, 0.54, "#547B91");
-
-            // Etiqueta na frente da travessa, como na imagem.
-            const etiqueta = document.createElement("a-text");
-            const corredor = lado < 0 ? "A" : "B";
-            const prateleira = [0.2, 1.05, 1.9].indexOf(nivel) + 1;
-            etiqueta.setAttribute("value", `${corredor}-0${prateleira}`);
-            etiqueta.setAttribute("position", `0 ${nivel} 0.44`);
-            etiqueta.setAttribute("align", "center");
-            etiqueta.setAttribute("width", "0.95");
-            etiqueta.setAttribute("color", "#172B3A");
-            estante.appendChild(etiqueta);
-              caixa3D(estante, `${x} ${nivel + 0.28} 0`, 0.46, 0.46, 0.54, "#547B91");
-            }
-          }
-        }
-      }
-    </script>
-</body>
+  </body>
 </html>
