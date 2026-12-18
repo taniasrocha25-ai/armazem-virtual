@@ -140,6 +140,35 @@
         feedback.setAttribute("value", "Correto! Faltam 2 caixas.");
       });
     <script>
+      {
+        const cenaArmazem = document.querySelector("a-scene");
+
+        for (const posicaoX of [-3.35, 3.35]) {
+          const estante = document.createElement("a-entity");
+          estante.setAttribute("position", `${posicaoX} 0 -5.05`);
+
+          estante.innerHTML = `
+            <a-box position="-0.82 1.35 0" width="0.10" height="2.7"
+                   depth="0.75" color="#25476B"></a-box>
+            <a-box position="0.82 1.35 0" width="0.10" height="2.7"
+                   depth="0.75" color="#25476B"></a-box>
+          `;
+
+          for (const altura of [0.2, 1.05, 1.9]) {
+            estante.insertAdjacentHTML("beforeend", `
+              <a-box position="0 ${altura} 0" width="1.7" height="0.12"
+                     depth="0.75" color="#DB782C"></a-box>
+              <a-box position="-0.40 ${altura + 0.26} 0" width="0.55"
+                     height="0.40" depth="0.54" color="#547B91"></a-box>
+              <a-box position="0.29 ${altura + 0.34} 0" width="0.48"
+                     height="0.56" depth="0.54" color="#6C8FA2"></a-box>
+            `);
+          }
+
+          cenaArmazem.appendChild(estante);
+        }
+      }
+    </script>
   {
     const armazem = document.querySelector("a-scene");
     const niveis = [0.2, 1.05, 1.9];
