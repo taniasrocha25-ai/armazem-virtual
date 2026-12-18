@@ -168,7 +168,22 @@
           for (const nivel of [0.2, 1.05, 1.9]) {
             caixa3D(estante, `0 ${nivel} 0`, 1.7, 0.1, 0.85, "#D77528");
 
-            for (const x of [-0.45, 0.25]) {
+             // Volumes de alturas diferentes, apoiados na prateleira.
+            caixa3D(estante, `-0.45 ${nivel + 0.20} 0`,
+                    0.55, 0.30, 0.54, "#547B91");
+            caixa3D(estante, `0.25 ${nivel + 0.28} 0`,
+                    0.46, 0.46, 0.54, "#547B91");
+
+            // Etiqueta na frente da travessa, como na imagem.
+            const etiqueta = document.createElement("a-text");
+            const corredor = lado < 0 ? "A" : "B";
+            const prateleira = [0.2, 1.05, 1.9].indexOf(nivel) + 1;
+            etiqueta.setAttribute("value", `${corredor}-0${prateleira}`);
+            etiqueta.setAttribute("position", `0 ${nivel} 0.44`);
+            etiqueta.setAttribute("align", "center");
+            etiqueta.setAttribute("width", "0.95");
+            etiqueta.setAttribute("color", "#172B3A");
+            estante.appendChild(etiqueta);
               caixa3D(estante, `${x} ${nivel + 0.28} 0`, 0.46, 0.46, 0.54, "#547B91");
             }
           }
