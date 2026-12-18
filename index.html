@@ -139,7 +139,48 @@
       document.querySelector("#registar").addEventListener("click", () => {
         feedback.setAttribute("value", "Correto! Faltam 2 caixas.");
       });
-    </script> <script>
+    <script>
+  {
+    const armazem = document.querySelector("a-scene");
+    const niveis = [0.2, 1.05, 1.9];
+
+    function caixa3D(pai, posicao, largura, altura, profundidade, cor) {
+      const caixa = document.createElement("a-box");
+      caixa.setAttribute("position", posicao);
+      caixa.setAttribute("width", largura);
+      caixa.setAttribute("height", altura);
+      caixa.setAttribute("depth", profundidade);
+      caixa.setAttribute("color", cor);
+      pai.appendChild(caixa);
+    }
+
+    for (const lado of [-1, 1]) {
+      const estante = document.createElement("a-entity");
+      estante.setAttribute("position", `${lado * 2.45} 0 -4.6`);
+      armazem.appendChild(estante);
+
+      for (const x of [-0.8, 0.8]) {
+        for (const z of [-0.38, 0.38]) {
+          caixa3D(estante, `${x} 1.4 ${z}`, 0.09, 2.8, 0.09, "#245675");
+        }
+      }
+
+      niveis.forEach((nivel, indice) => {
+        caixa3D(estante, `0 ${nivel} 0`, 1.7, 0.1, 0.85, "#D77528");
+        caixa3D(estante, `-0.45 ${nivel + 0.20} 0`, 0.55, 0.30, 0.54, "#547B91");
+        caixa3D(estante, `0.25 ${nivel + 0.28} 0`, 0.46, 0.46, 0.54, "#547B91");
+
+        const etiqueta = document.createElement("a-text");
+        etiqueta.setAttribute("value", `${lado < 0 ? "A" : "B"}-0${indice + 1}`);
+        etiqueta.setAttribute("position", `0 ${nivel} 0.44`);
+        etiqueta.setAttribute("align", "center");
+        etiqueta.setAttribute("width", "0.95");
+        etiqueta.setAttribute("color", "#172B3A");
+        estante.appendChild(etiqueta);
+      });
+    }
+  }
+</script>
       {
         const armazem = document.querySelector("a-scene");
 
