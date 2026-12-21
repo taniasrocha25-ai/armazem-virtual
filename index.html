@@ -211,5 +211,30 @@ caixa.setAttribute("material", "color: #7DD6A8");
     cena.querySelector('[cursor="rayOrigin: mouse"]')
       .setAttribute("raycaster", "objects", ".resposta, .caixa-contavel");
   }
-</script> </body>
+</script>
+
+    <script>
+      {
+        const cena = document.querySelector("a-scene");
+        const guia = cena.querySelector('a-plane[position="0 1.65 -3"]');
+        const [titulo, quantidade] = guia.querySelectorAll("a-text");
+        let aberta = false;
+
+        guia.classList.add("guia-interativa");
+        titulo.setAttribute("value", "Abrir guia GR-001");
+        quantidade.setAttribute("visible", false);
+
+        cena.querySelector('[cursor="rayOrigin: mouse"]').setAttribute(
+          "raycaster", "objects", ".resposta, .caixa-contavel, .guia-interativa"
+        );
+
+        guia.addEventListener("click", () => {
+          aberta = !aberta;
+          titulo.setAttribute("value", aberta ? "Fechar guia GR-001" : "Abrir guia GR-001");
+          quantidade.setAttribute("visible", aberta);
+        });
+      }
+    </script>
+
+  </body>
 </html>
