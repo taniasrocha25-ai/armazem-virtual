@@ -236,5 +236,34 @@ caixa.setAttribute("material", "color: #7DD6A8");
       }
     </script>
 
-  </body>
+ <script>
+  {
+    const cena = document.querySelector("a-scene");
+
+    cena.insertAdjacentHTML("beforeend", `
+      <a-camera position="0 1.6 0">
+        <a-entity id="mira-vr" position="0 0 -0.75"
+                  geometry="primitive: ring; radiusInner: 0.004; radiusOuter: 0.007"
+                  material="shader: flat; color: #FFFFFF; depthTest: false"
+                  visible="false">
+        </a-entity>
+      </a-camera>
+    `);
+
+    const mira = cena.querySelector("#mira-vr");
+
+    cena.addEventListener("enter-vr", () => {
+      mira.setAttribute("raycaster",
+        "objects: .caixa-contavel, .guia-interativa, .resposta");
+      mira.setAttribute("cursor", "rayOrigin: entity; fuse: true; fuseTimeout: 1500");
+      mira.setAttribute("visible", true);
+    });
+
+    cena.addEventListener("exit-vr", () => {
+      mira.removeAttribute("cursor");
+      mira.removeAttribute("raycaster");
+      mira.setAttribute("visible", false);
+    });
+  }
+</script> </body>
 </html>
