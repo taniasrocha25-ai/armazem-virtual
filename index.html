@@ -193,7 +193,8 @@
       caixa.addEventListener("click", () => {
         if (contadas.has(caixa)) return;
         contadas.add(caixa);
-        caixa.setAttribute("material", "color", "#7DD6A8");
+        caixa.removeAttribute("src");
+caixa.setAttribute("material", "color: #7DD6A8");
         contador.setAttribute("value", `Caixas contadas: ${contadas.size}`);
       });
     }
