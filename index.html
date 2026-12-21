@@ -265,5 +265,47 @@ caixa.setAttribute("material", "color: #7DD6A8");
       mira.setAttribute("visible", false);
     });
   }
-</script> </body>
+</script>
+<script>
+  {
+    const cena = document.querySelector("a-scene");
+
+    cena.insertAdjacentHTML("beforeend", `
+      <a-entity id="funcionario" position="-2.45 0 -3.55">
+        <a-box position="-0.11 0.39 0" width="0.16" height="0.74"
+               depth="0.19" color="#263D55"></a-box>
+        <a-box position="0.11 0.39 0" width="0.16" height="0.74"
+               depth="0.19" color="#263D55"></a-box>
+        <a-box position="0 1.08 0" width="0.43" height="0.64"
+               depth="0.24" color="#F6BF27"></a-box>
+        <a-box position="0 0.96 0.125" width="0.43" height="0.06"
+               depth="0.02" color="#E8EEF0"></a-box>
+        <a-box position="-0.28 1.05 0" width="0.13" height="0.49"
+               depth="0.15" color="#263D55"></a-box>
+        <a-box position="0.28 1.05 0" width="0.13" height="0.49"
+               depth="0.15" color="#263D55"></a-box>
+        <a-sphere position="0 1.54 0" radius="0.15"
+                  color="#AD7654"></a-sphere>
+        <a-sphere position="0 1.65 0" radius="0.17" scale="1 0.48 1"
+                  color="#F6BF27"></a-sphere>
+      </a-entity>
+    `);
+
+    const painel = cena.querySelector('a-plane[position="0 2.65 -3"]');
+    const [titulo, fala] = painel.querySelectorAll("a-text");
+
+    titulo.setAttribute("value", "Responsável pela receção");
+    titulo.setAttribute("position", "0 0.17 0.01");
+    fala.setAttribute("value", "Olá! Conta as caixas na palete e abre a guia.");
+
+    cena.querySelector("#validar").addEventListener("click", () => {
+      fala.setAttribute("value", "Volta a contar e compara o total com a guia.");
+    });
+
+    cena.querySelector("#registar").addEventListener("click", () => {
+      fala.setAttribute("value", "Obrigado pelo aviso. Vou informar o fornecedor.");
+    });
+  }
+</script>
+</body>
 </html>
