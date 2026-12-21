@@ -171,5 +171,35 @@
         }
       }
     </script>
-  </body>
+ <script>
+  {
+    const cena = document.querySelector("a-scene");
+    cena.querySelector('a-box[position="-0.75 0.35 -2.65"][color]')?.remove();
+
+    const caixas = cena.querySelectorAll(
+      'a-box[position$="0.35 -2.65"], a-box[position$="0.35 -3.35"]'
+    );
+
+    cena.insertAdjacentHTML("beforeend", `
+      <a-text id="contador-caixas" value="Caixas contadas: 0" align="center"
+              position="0 0.73 -3" width="3" color="#FFFFFF"></a-text>
+    `);
+
+    const contador = cena.querySelector("#contador-caixas");
+    const contadas = new Set();
+
+    for (const caixa of caixas) {
+      caixa.classList.add("caixa-contavel");
+      caixa.addEventListener("click", () => {
+        if (contadas.has(caixa)) return;
+        contadas.add(caixa);
+        caixa.setAttribute("material", "color", "#7DD6A8");
+        contador.setAttribute("value", `Caixas contadas: ${contadas.size}`);
+      });
+    }
+
+    cena.querySelector('[cursor="rayOrigin: mouse"]')
+      .setAttribute("raycaster", "objects", ".resposta, .caixa-contavel");
+  }
+</script> </body>
 </html>
