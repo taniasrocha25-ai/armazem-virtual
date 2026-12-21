@@ -192,8 +192,8 @@
     const contadas = new Set();
 
     for (const caixa of caixas) {
-       const { x, y, z } = caixa.getAttribute("position");
-      caixa.setAttribute("position", { x, y, z: z < -3 ? -3.48 : -2.56 });
+        const [x, y, z] = caixa.getAttributeNode("position").value.trim().split(/\s+/);
+      caixa.setAttribute("position", `${x} ${y} ${Number(z) < -3 ? -3.48 : -2.56}`);
       caixa.classList.add("caixa-contavel");
       caixa.addEventListener("click", () => {
         if (contadas.has(caixa)) return;
